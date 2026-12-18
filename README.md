@@ -15,8 +15,8 @@ JavaScript (ES modules), Three.js and Vite.
 Install Node.js and npm.
 
 ```bash
-git clone https://github.com/alndafm03/Bowling_Project.git
-cd Bowling_Project
+git clone https://github.com/alndafm03/bowling-physics-simulator.git
+cd bowling-physics-simulator
 npm ci
 npm run dev
 ```
