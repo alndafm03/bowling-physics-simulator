@@ -28,6 +28,26 @@ npm run build
 npm run preview
 ```
 
+## From sliding to rolling
+
+```mermaid
+flowchart LR
+    Launch[Launch speed] --> Skid[Sliding friction]
+    Skid --> Spin[Spin increases]
+    Spin --> Match[Rim speed equals forward speed]
+    Match --> Roll[Pure rolling]
+```
+
+For a solid sphere released without spin at **5 m/s**, with constant friction **0.08** and gravity **9.8 m/s²**, the [analytical model](src/physics/BowlingPhysicsModel.js) predicts rolling after about **1.82 s** and **7.81 m**. The interactive lane uses [position-dependent friction](src/config.js), so its trajectory can differ.
+
+Run the [four physics checks](tests/physics.test.js) with Node.js 20+ from the repository root. No browser or npm install is needed for these checks.
+
+```bash
+node --test tests/physics.test.js
+```
+
+The checks cover the worked example, rim speed at rolling onset, friction scaling and lane-zone boundaries. For a visual comparison, hold launch speed fixed and vary spin between throws. Watch the lateral path before impact.
+
 ## Architecture
 
 | Directory | Responsibility |
@@ -41,4 +61,4 @@ npm run preview
 Read [PHYSICS.md](PHYSICS.md) for equations, implementation mapping and documented analytical comparisons. The simulation is a numerical model, not a certified real-world prediction tool.
 
 ## Status
-Simulation project; build and numerical results have not been independently rerun during this documentation update.
+The analytical checks do not validate rendering, pin collisions or the production build.
